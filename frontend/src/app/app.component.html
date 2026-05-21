@@ -1,88 +1,88 @@
-<main class="page-shell">
-  <header class="topbar">
-    <div>
-      <h1>Customer CRUD App</h1>
+<main class="container">
+  <h1>Customer CRUD App</h1>
+
+  <section class="section-box">
+    <div class="section-heading">
+      <h2>{{ editingId ? 'Edit Customer' : 'Add Customer' }}</h2>
+      <button type="button" class="secondary-button" *ngIf="editingId" (click)="resetForm()">Cancel</button>
     </div>
-  </header>
 
-  <section class="layout">
-    <form class="panel customer-form" [formGroup]="customerForm" (ngSubmit)="saveCustomer()">
-      <div class="panel-heading">
-        <h2>{{ editingId ? 'Edit Customer' : 'Add Customer' }}</h2>
-        <button type="button" class="ghost-button" *ngIf="editingId" (click)="resetForm()">Cancel</button>
+    <form class="customer-form" [formGroup]="customerForm" (ngSubmit)="saveCustomer()">
+      <div class="form-grid">
+        <label>
+          First name
+          <input type="text" formControlName="firstName">
+          <span class="field-error" *ngIf="hasError('firstName')">First name is required.</span>
+        </label>
+
+        <label>
+          Last name
+          <input type="text" formControlName="lastName">
+          <span class="field-error" *ngIf="hasError('lastName')">Last name is required.</span>
+        </label>
+
+        <label>
+          Email
+          <input type="email" formControlName="email">
+          <span class="field-error" *ngIf="hasError('email')">Enter a valid email.</span>
+        </label>
+
+        <label>
+          Phone
+          <input type="tel" formControlName="phone">
+        </label>
+
+        <label class="full-width">
+          Address
+          <textarea rows="3" formControlName="address"></textarea>
+        </label>
       </div>
-
-      <label>
-        First name
-        <input type="text" formControlName="firstName">
-        <span class="field-error" *ngIf="hasError('firstName')">First name is required.</span>
-      </label>
-
-      <label>
-        Last name
-        <input type="text" formControlName="lastName">
-        <span class="field-error" *ngIf="hasError('lastName')">Last name is required.</span>
-      </label>
-
-      <label>
-        Email
-        <input type="email" formControlName="email">
-        <span class="field-error" *ngIf="hasError('email')">Enter a valid email.</span>
-      </label>
-
-      <label>
-        Phone
-        <input type="tel" formControlName="phone">
-      </label>
-
-      <label>
-        Address
-        <textarea rows="4" formControlName="address"></textarea>
-      </label>
 
       <button type="submit" class="primary-button">
         {{ editingId ? 'Update Customer' : 'Add Customer' }}
       </button>
     </form>
+  </section>
 
-    <section class="panel customer-list">
-      <div class="panel-heading">
-        <h2>Customers</h2>
-        <button type="button" class="ghost-button" (click)="loadCustomers()">Refresh</button>
-      </div>
+  <section class="section-box">
+    <div class="section-heading">
+      <h2>Customer List</h2>
+      <button type="button" class="secondary-button" (click)="loadCustomers()">Refresh</button>
+    </div>
 
-      <p class="success-message" *ngIf="message">{{ message }}</p>
-      <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p class="success-message" *ngIf="message">{{ message }}</p>
+    <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
 
-      <div class="empty-state" *ngIf="!isLoading && customers.length === 0">
-        No customers found.
-      </div>
+    <div class="empty-state" *ngIf="!isLoading && customers.length === 0">
+      No customers found.
+    </div>
 
-      <div class="table-wrap" *ngIf="customers.length > 0">
-        <table>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Phone</th>
-              <th>Address</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let customer of customers">
-              <td>{{ customer.firstName }} {{ customer.lastName }}</td>
-              <td>{{ customer.email }}</td>
-              <td>{{ customer.phone || '-' }}</td>
-              <td>{{ customer.address || '-' }}</td>
-              <td class="actions">
-                <button type="button" class="small-button" (click)="editCustomer(customer)">Edit</button>
-                <button type="button" class="small-button danger" (click)="deleteCustomer(customer)">Delete</button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <div class="table-wrap" *ngIf="customers.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let customer of customers">
+            <td>{{ customer.id }}</td>
+            <td>{{ customer.firstName }} {{ customer.lastName }}</td>
+            <td>{{ customer.email }}</td>
+            <td>{{ customer.phone || '-' }}</td>
+            <td>{{ customer.address || '-' }}</td>
+            <td class="actions">
+              <button type="button" class="edit-button" (click)="editCustomer(customer)">Edit</button>
+              <button type="button" class="delete-button" (click)="deleteCustomer(customer)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 </main>

@@ -1,143 +1,124 @@
-.page-shell {
-  width: min(1180px, calc(100% - 32px));
+.container {
+  width: min(1000px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 32px 0;
-}
-
-.topbar {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-h1,
-h2,
-p {
-  margin-top: 0;
+  padding: 24px 0;
 }
 
 h1 {
-  margin-bottom: 0;
-  color: #172033;
-  font-size: 32px;
-  line-height: 1.15;
+  margin: 0 0 20px;
+  color: #222222;
+  font-size: 28px;
+  text-align: center;
 }
 
 h2 {
-  margin-bottom: 0;
-  font-size: 19px;
+  margin: 0;
+  color: #333333;
+  font-size: 20px;
 }
 
-.layout {
-  display: grid;
-  grid-template-columns: 360px 1fr;
-  gap: 20px;
-  align-items: start;
-}
-
-.panel {
-  border: 1px solid #d9e2ef;
-  border-radius: 8px;
+.section-box {
+  margin-bottom: 20px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
   background: #ffffff;
-  box-shadow: 0 10px 24px rgba(23, 32, 51, 0.06);
+  padding: 18px;
 }
 
-.panel-heading {
+.section-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .customer-form {
   display: grid;
   gap: 14px;
-  padding: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
 }
 
 label {
   display: grid;
-  gap: 7px;
-  color: #344054;
+  gap: 6px;
+  color: #333333;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 input,
 textarea {
   width: 100%;
-  border: 1px solid #cfd8e6;
-  border-radius: 6px;
-  padding: 11px 12px;
-  color: #172033;
+  border: 1px solid #bbbbbb;
+  border-radius: 4px;
+  padding: 9px 10px;
+  color: #222222;
   background: #ffffff;
-  outline: none;
 }
 
 input:focus,
 textarea:focus {
-  border-color: #2f6fed;
-  box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.12);
+  border-color: #3366cc;
+  outline: 2px solid #d8e4ff;
 }
 
 textarea {
   resize: vertical;
 }
 
+.primary-button,
+.secondary-button,
+.edit-button,
+.delete-button {
+  min-height: 34px;
+  border: 1px solid #999999;
+  border-radius: 4px;
+  padding: 0 12px;
+  font-weight: 600;
+}
+
+.primary-button {
+  width: fit-content;
+  background: #3366cc;
+  border-color: #3366cc;
+  color: #ffffff;
+}
+
+.secondary-button,
+.edit-button {
+  background: #eeeeee;
+  color: #222222;
+}
+
+.delete-button {
+  background: #ffffff;
+  color: #b00020;
+  border-color: #b00020;
+}
+
 .field-error,
 .error-message {
-  color: #bd2d2d;
+  color: #b00020;
 }
 
 .field-error {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .success-message {
-  color: #2f7d46;
-  font-weight: 700;
-}
-
-.primary-button,
-.ghost-button,
-.small-button {
-  min-height: 38px;
-  border: 0;
-  border-radius: 6px;
-  padding: 0 14px;
-  font-weight: 700;
-}
-
-.primary-button {
-  margin-top: 4px;
-  background: #2f6fed;
-  color: #ffffff;
-}
-
-.ghost-button {
-  border: 1px solid #cfd8e6;
-  background: #ffffff;
-  color: #2f405d;
-}
-
-.small-button {
-  min-height: 32px;
-  background: #edf3ff;
-  color: #2459bd;
-}
-
-.small-button.danger {
-  background: #fff0f0;
-  color: #bd2d2d;
-}
-
-.customer-list {
-  min-width: 0;
-  padding: 20px;
+  color: #1b7f37;
+  font-weight: 600;
 }
 
 .table-wrap {
@@ -147,26 +128,20 @@ textarea {
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 720px;
+  min-width: 760px;
 }
 
 th,
 td {
-  border-bottom: 1px solid #e8edf5;
-  padding: 13px 12px;
+  border: 1px solid #dddddd;
+  padding: 10px;
   text-align: left;
   vertical-align: top;
 }
 
 th {
-  color: #526173;
-  font-size: 13px;
-  text-transform: uppercase;
-}
-
-td {
-  color: #263449;
-  font-size: 14px;
+  background: #f0f0f0;
+  color: #333333;
 }
 
 .actions {
@@ -176,18 +151,19 @@ td {
 }
 
 .empty-state {
-  border: 1px dashed #cfd8e6;
-  border-radius: 8px;
-  padding: 28px;
-  color: #526173;
+  border: 1px dashed #bbbbbb;
+  padding: 18px;
+  color: #555555;
   text-align: center;
 }
 
-@media (max-width: 860px) {
-  .topbar,
-  .layout {
-    display: grid;
+@media (max-width: 700px) {
+  .form-grid {
     grid-template-columns: 1fr;
   }
 
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }

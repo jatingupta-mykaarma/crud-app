@@ -8,7 +8,6 @@ import { Customer } from './customer.model';
 })
 export class CustomerService {
   private readonly apiUrl = 'http://localhost:8080/api/customers';
-
   constructor(private http: HttpClient) {
   }
 
